@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import XiaoheiCat from '@/components/XiaoheiCat'
 import CosmicCanvas from '@/components/CosmicCanvas'
+import AemeathFloaters from '@/components/AemeathFloaters'
 import { Reveal, Typewriter, TiltCard, ScrollProgress, CursorGlow, CountUp } from '@/components/motion'
 import { Badge } from '@/components/ui/badge'
 import photo from '@/assets/photo.jpg'
@@ -9,59 +10,61 @@ const GOLD = '#e0b873'
 const PINK = '#f9a8d4'
 
 const NAV = [
-  ['方向', 'direction'], ['作品', 'work'], ['轨迹', 'journey'], ['荣誉', 'honors'], ['生活', 'life'],
+  ['Focus', 'direction'], ['Works', 'work'], ['Journey', 'journey'], ['Honors', 'honors'], ['Life', 'life'],
 ] as const
 
 const timeline = [
-  { year: '2018 — 2022', title: '厦门大学 · 外文学院', desc: '英语语言文学本科。三次学业优秀奖学金、"三好学生"，打下了语言与文字的基本功。', tag: '求学' },
-  { year: '2020', title: '厦门投洽会 · 陪同翻译', desc: '接待加纳驻广州总领事一行，负责行程安排与现场翻译，获组委会一致认可。', tag: '实践' },
-  { year: '2021 — 2022', title: '精艺达翻译 · 实习翻译', desc: '校对超 10 万字、游戏文本翻译超 15 万字，横跨医学、法律、新闻与游戏领域。', tag: '实践' },
-  { year: '2022 — 2024', title: '对外经济贸易大学', desc: '英语口译（国际会议口译）硕士。从"译出语言"走向"译出思想"。', tag: '求学' },
-  { year: '2023', title: '太原能源低碳发展论坛 · 会议口译', desc: '为美国商务处参赞一行及高级别座谈会提供口译，助力中外能源合作沟通。', tag: '实践' },
-  { year: '2024 — 至今', title: '紫金矿业 · 国际事业部综合处', desc: '文秘与翻译。同时在部门内开发 Skill 与智能体，把 AI 变成日常工作的生产力。', tag: '职业', highlight: true },
+  { year: '2018 — 2022', title: 'Xiamen University · BA English Language & Literature', desc: 'Three-time Academic Excellence Scholarship winner and "Merit Student" — where the language and writing foundation was laid.', tag: 'Study' },
+  { year: '2020', title: 'CIFIT · Escort Interpreter', desc: 'Hosted the Consul General of Ghana in Guangzhou: itinerary planning, on-site interpreting and guest reception, praised by the organizing committee.', tag: 'Practice' },
+  { year: '2021 — 2022', title: 'Jingyida Translation · Translation Intern', desc: 'Proofread 100K+ words and translated 150K+ words of game text across medical, legal, news and gaming domains.', tag: 'Practice' },
+  { year: '2022 — 2024', title: 'UIBE · MA Conference Interpreting', desc: 'From "translating language" to "translating ideas" at one of China\'s top interpreting programs.', tag: 'Study' },
+  { year: '2023', title: 'Taiyuan Energy Low-Carbon Forum · Conference Interpreter', desc: 'Escort interpreting for the US Commercial Service counsellor delegation and a high-level symposium on China–US energy cooperation.', tag: 'Practice' },
+  { year: '2024 — Present', title: 'Zijin Mining · International Division, General Office', desc: 'Secretary & Translator. Also building Skills and AI agents for the department — turning AI into everyday productivity.', tag: 'Career', highlight: true },
 ]
 
 const agents = [
   {
-    icon: '📝', name: '公文写作 Skill', status: '在用',
-    desc: '面向综合处日常文秘场景的写作助手 Skill：通知、纪要、函件一键起稿，自动对齐单位公文格式与用语规范。',
-    tags: ['Skill', '文秘', '格式规范'],
+    icon: '📝', name: 'Official Document Writing Skill', status: 'Live',
+    desc: 'A writing-assistant Skill for daily administrative work: notices, minutes and letters drafted in one click, auto-aligned with corporate formatting and tone conventions.',
+    tags: ['Skill', 'Admin', 'Formatting'],
   },
   {
-    icon: '🌐', name: '译前准备智能体', status: '在用',
-    desc: '会议口译的"赛前热身"搭子：输入会议主题与背景材料，自动生成双语术语表、背景简报与问答预案。',
-    tags: ['智能体', '口译', '术语库'],
+    icon: '🌐', name: 'Interpreting Prep Agent', status: 'Live',
+    desc: 'A warm-up partner for conference interpreting: feed it the topic and background materials, get bilingual glossaries, briefing notes and Q&A prep sheets.',
+    tags: ['Agent', 'Interpreting', 'Glossary'],
   },
   {
-    icon: '🔍', name: '翻译质检 Skill', status: '迭代中',
-    desc: '对译稿做一致性、漏译与术语核查的质检流程，把"校对 10 万字"的经验固化成可复用的 AI 工序。',
-    tags: ['Skill', 'QA', '术语一致'],
+    icon: '🔍', name: 'Translation QA Skill', status: 'Iterating',
+    desc: 'A quality-check pipeline for translations covering consistency, omissions and terminology — distilling 100K words of proofreading experience into a reusable AI workflow.',
+    tags: ['Skill', 'QA', 'Terminology'],
   },
   {
-    icon: '📚', name: '国际业务知识库智能体', status: '规划中',
-    desc: '沉淀部门国别政策、矿业术语与合作方信息的问答型知识库，让新员工也能三分钟查到"老师傅脑子里的东西"。',
-    tags: ['智能体', 'RAG', '知识管理'],
+    icon: '📚', name: 'International Business Knowledge Agent', status: 'Planned',
+    desc: 'A Q&A knowledge base capturing country policies, mining terminology and partner profiles — so newcomers can find "what the veterans know" in three minutes.',
+    tags: ['Agent', 'RAG', 'Knowledge'],
   },
 ]
 
 const stats = [
-  { to: 15, suffix: '万+', label: '游戏文本翻译（字）' },
-  { to: 10, suffix: '万+', label: '译稿校对（字）' },
-  { to: 8, suffix: '.0', label: '雅思成绩' },
-  { to: 2, suffix: ' 项', label: 'CATTI 二级证书' },
+  { to: 150, suffix: 'K+', label: 'Words of game text translated' },
+  { to: 100, suffix: 'K+', label: 'Words proofread' },
+  { to: 8, suffix: '.0', label: 'IELTS score' },
+  { to: 2, suffix: '', label: 'CATTI Level-2 certificates' },
 ]
 
 const honors = [
-  'CATTI 二级口译 · 二级笔译', '雅思 8.0', '英语专业四级（优秀）',
-  '"21世纪杯"全国英语演讲比赛 国家级二等奖', '全国大学生英语翻译大赛 国家级三等奖',
-  '海峡两岸职业技能大赛英语口语 省级二等奖', '"外研社·国才杯"阅读大赛 校一等奖',
-  '国际组织大学生创新大赛 校一等奖（队长）',
+  'CATTI Level 2 Interpreting & Translation', 'IELTS 8.0', 'TEM-4 (Excellent)',
+  '"21st Century Cup" National English Speech Contest — National 2nd Prize',
+  'National English Translation Contest — National 3rd Prize',
+  'Cross-Strait Vocational Skills Competition (English Speaking) — Provincial 2nd Prize',
+  '"FLTRP · ETIC Cup" Reading Contest — XMU 1st Prize',
+  'International Organization Innovation Competition — XMU 1st Prize (Team Lead)',
 ]
 
 const directions = [
-  { icon: '🤖', title: 'AI × 语言', desc: '为部门开发 Skill 与智能体，让翻译、文秘与跨文化沟通被 AI 真正增强。' },
-  { icon: '🔬', title: '科研探索', desc: '关注大模型、口译认知与人机协同，把实践中的问题变成值得研究的课题。' },
-  { icon: '🌱', title: '个人成长', desc: '像射箭一样——瞄准、呼吸、放箭。在长期主义里持续打磨自己。' },
+  { icon: '🤖', title: 'AI × Language', desc: 'Building Skills and agents for my department, so that translation, administrative writing and cross-cultural communication are genuinely augmented by AI.' },
+  { icon: '🔬', title: 'Research Exploration', desc: 'Following LLMs, interpreting cognition and human–AI collaboration — turning problems from practice into questions worth studying.' },
+  { icon: '🌱', title: 'Personal Growth', desc: 'Like archery — aim, breathe, release. Sharpening myself patiently, for the long run.' },
 ]
 
 function SectionTitle({ no, kicker, title }: { no: string; kicker: string; title: string }) {
@@ -82,7 +85,6 @@ function SectionTitle({ no, kicker, title }: { no: string; kicker: string; title
 export default function Home() {
   const [active, setActive] = useState('')
 
-  // 导航当前区块高亮
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -95,18 +97,19 @@ export default function Home() {
   return (
     <div className="grain min-h-screen text-slate-200 relative" style={{ background: '#07070f' }}>
 
-      {/* 全局宇宙背景 */}
+      {/* Global cosmic background */}
       <CosmicCanvas className="fixed inset-0 w-full h-full z-0" />
+      <AemeathFloaters count={5} />
       <CursorGlow />
       <ScrollProgress />
-      {/* 星云光斑 */}
+      {/* Nebula glows */}
       <div className="pointer-events-none fixed inset-0 z-0" aria-hidden>
         <div className="absolute -top-40 right-[-10%] w-[42rem] h-[42rem] rounded-full opacity-25 blur-3xl" style={{ background: 'radial-gradient(circle, #7c3aed55, transparent 65%)', animation: 'nebula 14s ease-in-out infinite alternate' }} />
         <div className="absolute bottom-[-20%] left-[-8%] w-[38rem] h-[38rem] rounded-full opacity-20 blur-3xl" style={{ background: 'radial-gradient(circle, #f9a8d455, transparent 65%)', animation: 'nebula 18s ease-in-out infinite alternate-reverse' }} />
         <style>{`@keyframes nebula { from { transform: translate(0,0) scale(1) } to { transform: translate(-40px,30px) scale(1.12) } }`}</style>
       </div>
 
-      {/* 顶部导航 */}
+      {/* Nav */}
       <nav className="fixed top-0 inset-x-0 z-20 backdrop-blur-md bg-black/30 border-b border-white/5">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <a href="#" className="font-mono text-sm text-white hover:opacity-80 transition-opacity">lane<span style={{ color: PINK }}>@</span>zijin</a>
@@ -132,35 +135,35 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-6 pt-28 pb-20 grid md:grid-cols-[1.25fr_1fr] gap-14 items-center w-full">
             <div>
               <Reveal>
-                <p className="font-mono text-sm mb-5" style={{ color: GOLD }}>你好， universe. 我是</p>
+                <p className="font-mono text-sm mb-5" style={{ color: GOLD }}>Hello, universe. I'm</p>
               </Reveal>
               <Reveal delay={120}>
                 <h1 className="font-serif-sc text-6xl md:text-8xl font-black text-white leading-none tracking-tight">
-                  李佳浩
+                  Lane Li
                   <span
                     className="block mt-4 text-3xl md:text-4xl font-semibold bg-clip-text text-transparent"
                     style={{ backgroundImage: `linear-gradient(100deg, ${GOLD}, ${PINK}, #a78bfa, ${GOLD})`, backgroundSize: '300% 100%', animation: 'grad-flow 8s ease-in-out infinite' }}
                   >
-                    Lane Li
+                    李佳浩
                     <style>{`@keyframes grad-flow { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }`}</style>
                   </span>
                 </h1>
               </Reveal>
               <Reveal delay={240}>
                 <div className="mt-6 text-xl md:text-2xl text-slate-300 h-8 font-serif-sc">
-                  <Typewriter phrases={['译者 / AI Builder', '国际会议口译硕士', 'Skill 与智能体开发者', '终身成长练习生']} />
+                  <Typewriter phrases={['Translator / AI Builder', 'MA in Conference Interpreting', 'Skill & Agent Developer', 'Lifelong Growth Practitioner']} />
                 </div>
               </Reveal>
               <Reveal delay={360}>
                 <p className="mt-6 text-slate-400 leading-loose max-w-lg">
-                  现就职于<span className="text-slate-100">紫金矿业国际事业部综合处</span>，担任文秘与翻译。
-                  我在语言与机器之间搭路——为部门开发 Skill 和智能体，
-                  相信技术能让人的表达走得更远。
+                  Secretary &amp; Translator at the <span className="text-slate-100">International Division of Zijin Mining</span>.
+                  I build bridges between language and machines — developing Skills and AI agents
+                  for my department, because technology lets human expression travel further.
                 </p>
               </Reveal>
               <Reveal delay={480}>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {['CATTI 二级口笔译', 'IELTS 8.0', 'AI Agent 开发'].map((t) => (
+                  {['CATTI Level 2', 'IELTS 8.0', 'AI Agent Dev'].map((t) => (
                     <Badge key={t} variant="outline" className="border-slate-700 text-slate-300 bg-white/5 px-3 py-1.5 hover:border-pink-300/50 hover:text-white transition-colors">{t}</Badge>
                   ))}
                 </div>
@@ -168,7 +171,7 @@ export default function Home() {
               <Reveal delay={600}>
                 <div className="mt-12 flex items-end gap-6">
                   <XiaoheiCat size={110} className="drop-shadow-[0_0_18px_rgba(249,168,212,0.15)]" />
-                  <p className="text-xs text-slate-500 pb-2">我的小伙伴小黑<br />瞳孔会跟着你的鼠标走，点它会喵 👀</p>
+                  <p className="text-xs text-slate-500 pb-2">My buddy Xiaohei —<br />his pupils follow your cursor; click him for a meow 👀</p>
                 </div>
               </Reveal>
             </div>
@@ -177,17 +180,17 @@ export default function Home() {
               <TiltCard className="relative">
                 <div className="absolute -inset-1.5 rounded-3xl opacity-70 blur-xl" style={{ background: `linear-gradient(135deg, ${GOLD}88, ${PINK}88)` }} />
                 <div className="relative rounded-3xl overflow-hidden border border-white/15">
-                  <img src={photo} alt="李佳浩在射箭馆" className="w-full object-cover aspect-[4/3]" />
+                  <img src={photo} alt="Lane at the archery range" className="w-full object-cover aspect-[4/3]" />
                   <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent p-5">
-                    <p className="text-sm text-white font-medium">瞄准，然后放箭 🏹</p>
-                    <p className="text-xs text-slate-400 mt-0.5">专注是一种可以训练的能力</p>
+                    <p className="text-sm text-white font-medium">Aim. Breathe. Release. 🏹</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Focus is a trainable skill</p>
                   </div>
                 </div>
               </TiltCard>
             </Reveal>
           </div>
 
-          {/* 向下滚动提示 */}
+          {/* Scroll hint */}
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 text-xs tracking-widest hidden md:flex flex-col items-center gap-2">
             <span>SCROLL</span>
             <span className="block w-px h-8 bg-gradient-to-b from-slate-500 to-transparent" style={{ animation: 'drop 1.6s ease-in-out infinite' }} />
@@ -195,15 +198,15 @@ export default function Home() {
           </div>
         </header>
 
-        {/* 跑马灯分割带 */}
+        {/* Marquee */}
         <div className="overflow-hidden border-y border-white/10 bg-white/[0.02] py-3 select-none">
           <div className="whitespace-nowrap font-mono text-sm text-slate-500" style={{ animation: 'marquee 26s linear infinite', display: 'inline-block' }}>
-            {Array(3).fill('TRANSLATION ✦ INTERPRETING ✦ AI AGENTS ✦ SKILLS ✦ RESEARCH ✦ GROWTH ✦ 罗小黑 ✦ 鸣潮·爱弥斯 ✦ ARCHERY ✦ ').map((s, i) => <span key={i}>{s}</span>)}
+            {Array(3).fill('TRANSLATION ✦ INTERPRETING ✦ AI AGENTS ✦ SKILLS ✦ RESEARCH ✦ GROWTH ✦ LUO XIAOHEI ✦ AEMEATH ✦ ARCHERY ✦ ').map((s, i) => <span key={i}>{s}</span>)}
           </div>
           <style>{`@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-33.333%)} }`}</style>
         </div>
 
-        {/* ===== 数据统计 ===== */}
+        {/* ===== Stats ===== */}
         <section className="max-w-6xl mx-auto px-6 py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((s, i) => (
@@ -219,9 +222,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ===== 方向 ===== */}
+        {/* ===== Focus ===== */}
         <section id="direction" className="max-w-6xl mx-auto px-6 py-24">
-          <SectionTitle no="01" kicker="DIRECTION" title="我在走的方向" />
+          <SectionTitle no="01" kicker="DIRECTION" title="Where I'm Headed" />
           <div className="grid md:grid-cols-3 gap-6">
             {directions.map((d, i) => (
               <Reveal key={d.title} delay={i * 120}>
@@ -235,9 +238,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ===== 智能体作品集 ===== */}
+        {/* ===== Works ===== */}
         <section id="work" className="max-w-6xl mx-auto px-6 py-24">
-          <SectionTitle no="02" kicker="AI WORKS" title="智能体与 Skill 作品集" />
+          <SectionTitle no="02" kicker="AI WORKS" title="Skills & Agents Portfolio" />
           <div className="grid md:grid-cols-2 gap-6">
             {agents.map((a, i) => (
               <Reveal key={a.name} delay={i * 100}>
@@ -246,7 +249,7 @@ export default function Home() {
                   <div className="relative">
                     <div className="flex items-start justify-between mb-4">
                       <span className="text-3xl group-hover:scale-110 transition-transform">{a.icon}</span>
-                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border" style={{ borderColor: a.status === '在用' ? '#4ade8066' : a.status === '迭代中' ? `${GOLD}66` : `${PINK}66`, color: a.status === '在用' ? '#4ade80' : a.status === '迭代中' ? GOLD : PINK }}>{a.status}</span>
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border" style={{ borderColor: a.status === 'Live' ? '#4ade8066' : a.status === 'Iterating' ? `${GOLD}66` : `${PINK}66`, color: a.status === 'Live' ? '#4ade80' : a.status === 'Iterating' ? GOLD : PINK }}>{a.status}</span>
                     </div>
                     <h3 className="font-serif-sc text-lg font-semibold text-white mb-2 group-hover:text-amber-100 transition-colors">{a.name}</h3>
                     <p className="text-sm text-slate-400 leading-relaxed mb-5">{a.desc}</p>
@@ -260,9 +263,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ===== 时间线 ===== */}
+        {/* ===== Journey ===== */}
         <section id="journey" className="max-w-6xl mx-auto px-6 py-24">
-          <SectionTitle no="03" kicker="JOURNEY" title="成长轨迹" />
+          <SectionTitle no="03" kicker="JOURNEY" title="The Journey So Far" />
           <div className="relative border-l border-white/10 ml-2 space-y-12">
             {timeline.map((t, i) => (
               <Reveal key={t.title} delay={i * 60}>
@@ -277,36 +280,36 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ===== 荣誉 ===== */}
+        {/* ===== Honors ===== */}
         <section id="honors" className="max-w-6xl mx-auto px-6 py-24">
-          <SectionTitle no="04" kicker="CREDENTIALS" title="能力与荣誉" />
+          <SectionTitle no="04" kicker="CREDENTIALS" title="Credentials & Honors" />
           <Reveal>
             <div className="flex flex-wrap gap-3">
               {honors.map((h) => (
                 <span key={h} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 hover:border-amber-200/50 hover:text-white hover:bg-white/[0.08] hover:-translate-y-0.5 transition-all cursor-default">{h}</span>
               ))}
             </div>
-            <p className="mt-7 text-sm text-slate-500 font-mono">toolbox: Trados · Office · AI 翻译与智能体平台</p>
+            <p className="mt-7 text-sm text-slate-500 font-mono">toolbox: Trados · Office · AI translation & agent platforms</p>
           </Reveal>
         </section>
 
-        {/* ===== 兴趣角落 ===== */}
+        {/* ===== Off duty ===== */}
         <section id="life" className="max-w-6xl mx-auto px-6 py-24">
-          <SectionTitle no="05" kicker="OFF DUTY" title="工作之外的我" />
+          <SectionTitle no="05" kicker="OFF DUTY" title="Beyond Work" />
           <div className="grid md:grid-cols-3 gap-6">
             <Reveal>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 h-full hover:bg-white/[0.06] transition-colors">
                 <div className="text-3xl mb-4">🏹</div>
-                <h3 className="font-serif-sc font-semibold text-white mb-2">射箭</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">射箭教会我的事：结果不在箭离弦之后，而在举弓之前的每一次呼吸里。</p>
+                <h3 className="font-serif-sc font-semibold text-white mb-2">Archery</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">What archery taught me: the result isn't decided after the arrow leaves the string — it's decided in every breath before the draw.</p>
               </div>
             </Reveal>
             <Reveal delay={120}>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 h-full hover:bg-white/[0.06] transition-colors">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-serif-sc font-semibold text-white mb-2">罗小黑战记</h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">"我想和你在一起。" 温柔而坚定的故事，是疲惫时的充电桩。首页那只猫，就是致敬小黑——点它一下试试。</p>
+                    <h3 className="font-serif-sc font-semibold text-white mb-2">The Legend of Luo Xiaohei</h3>
+                    <p className="text-sm text-slate-400 leading-relaxed">"I just want to stay with you." A gentle yet steadfast story — my recharging station. The cat on this page is my tribute to Xiaohei. Try clicking him.</p>
                   </div>
                   <XiaoheiCat size={70} className="shrink-0 -mr-1 -mt-1" />
                 </div>
@@ -317,22 +320,22 @@ export default function Home() {
                 <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl opacity-30" style={{ background: PINK }} />
                 <div className="relative">
                   <div className="text-3xl mb-4">🌸</div>
-                  <h3 className="font-serif-sc font-semibold mb-2" style={{ color: PINK }}>鸣潮 · 爱弥斯</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">"希望我让你感到骄傲，希望我没有让你失望。" 粉发少女的星辉与热忱——这个网站的粉色星光，来自她。</p>
+                  <h3 className="font-serif-sc font-semibold mb-2" style={{ color: PINK }}>Wuthering Waves · Aimisi (爱弥斯)</h3>
+                  <p className="text-sm text-slate-400 leading-relaxed">"I hope I made you proud. I hope I didn't let you down." The pink-haired girl's starlight and warmth — the pink stars on this site, and the chibis drifting in the background, are from her.</p>
                 </div>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* ===== 名言 ===== */}
+        {/* ===== Credo ===== */}
         <section className="max-w-4xl mx-auto px-6 py-28 text-center">
           <Reveal>
             <p className="font-mono text-xs tracking-[0.3em] mb-8" style={{ color: GOLD }}>CREDO</p>
             <blockquote className="font-serif-sc text-2xl md:text-4xl font-bold text-white leading-relaxed">
-              "语言是边界，<br />而我想做那个<span style={{ color: PINK }}>搭桥的人</span>。"
+              "Language is the boundary —<br />and I want to be the one <span style={{ color: PINK }}>who builds the bridge</span>."
             </blockquote>
-            <p className="mt-8 text-sm text-slate-500">—— 写在每一次翻译与每一行代码之前</p>
+            <p className="mt-8 text-sm text-slate-500">— written before every translation and every line of code</p>
           </Reveal>
         </section>
 
@@ -340,15 +343,15 @@ export default function Home() {
         <footer className="relative border-t border-white/10">
           <div className="max-w-6xl mx-auto px-6 py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div>
-              <p className="font-serif-sc text-white font-semibold text-xl">和我聊聊</p>
-              <p className="text-sm text-slate-400 mt-2">翻译 · 智能体 · 科研合作，或者罗小黑和鸣潮。</p>
+              <p className="font-serif-sc text-white font-semibold text-xl">Let's talk</p>
+              <p className="text-sm text-slate-400 mt-2">Translation · agents · research collaborations — or Luo Xiaohei and Wuthering Waves.</p>
             </div>
             <div className="text-sm text-slate-400 space-y-1.5 font-mono">
               <p>✉ <a className="hover:text-white transition-colors" href="mailto:laneinterpreting@163.com">laneinterpreting@163.com</a></p>
-              <p>◈ 紫金矿业 · 国际事业部综合处</p>
+              <p>◈ Zijin Mining · International Division, General Office</p>
             </div>
           </div>
-          <p className="text-center text-xs text-slate-600 pb-8">© 2026 李佳浩 Lane · 用 ❤ 与星辉搭建</p>
+          <p className="text-center text-xs text-slate-600 pb-8">© 2026 Lane Li · Built with ❤ and stardust</p>
         </footer>
       </div>
     </div>
